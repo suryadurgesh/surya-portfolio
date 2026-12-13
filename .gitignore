@@ -1,0 +1,19 @@
+﻿node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Portfolio update archives and backup folders
+*.zip
+Surya-Durgesh-Portfolio-Full-Project/
+Surya-Portfolio-Final-Interaction-Update/
+Surya-Portfolio-Final-Polish-Update/
+Surya-Portfolio-Refinement-Update/
+Surya-Portfolio-Website-Update/
+
+# Temporary update instructions and build logs
+APPLY-UPDATE.txt
+build-log.txt
