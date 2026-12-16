@@ -55,12 +55,89 @@ const projects: Project[] = [
   },
 ];
 
+
 const capabilityGroups = [
-  { title: "SAP Integration", icon: Workflow, items: ["SAP Cloud Integration (CPI)", "SAP BTP Integration Suite", "iFlow development", "Integration lifecycle", "Interface design", "Requirement analysis"] },
-  { title: "Adapters & Connectivity", icon: Network, items: ["HTTPS / HTTP / REST", "SOAP", "OData", "SFTP", "ProcessDirect", "Advanced Event Mesh exposure"] },
-  { title: "iFlow Development", icon: Braces, items: ["Message Mapping", "Groovy scripting — working knowledge", "Content Modifier", "Router & Filter", "Splitter & Gather", "Request Reply & Data Store", "Custom Headers"] },
-  { title: "Data & Operations", icon: Activity, items: ["XML / JSON / CSV", "Exception Subprocess", "SOAP Fault handling", "Message monitoring", "Testing & troubleshooting", "Deployment support"] },
+  {
+    title: "SAP Integration Platform",
+    icon: Workflow,
+    items: [
+      "SAP Cloud Integration (SAP CPI)",
+      "SAP BTP Integration Suite",
+      "iFlow Development",
+      "Integration Lifecycle",
+      "Interface Design",
+      "Requirement Analysis",
+    ],
+  },
+  {
+    title: "Adapters & Connectivity",
+    icon: Network,
+    items: [
+      "HTTPS / HTTP",
+      "REST APIs",
+      "SOAP",
+      "OData",
+      "SFTP",
+      "AS2",
+      "ProcessDirect",
+    ],
+  },
+  {
+    title: "iFlow Development & Processing",
+    icon: Braces,
+    items: [
+      "Graphical Message Mapping",
+      "Groovy Scripting — Working Knowledge",
+      "Content Modifier",
+      "Router & Filter",
+      "Splitter & Gather",
+      "Request Reply",
+      "Data Store",
+      "Custom Headers",
+      "Exception Subprocess",
+    ],
+  },
+  {
+    title: "Data Transformation & Formats",
+    icon: Database,
+    items: [
+      "XML",
+      "JSON",
+      "CSV",
+      "XML Schema (XSD)",
+      "WSDL",
+      "JSON to XML Conversion",
+      "Data Validation",
+    ],
+  },
+  {
+    title: "Monitoring & Operations",
+    icon: Activity,
+    items: [
+      "Message Processing Monitoring",
+      "Integration Troubleshooting",
+      "Message Log Analysis",
+      "Exception Handling",
+      "Integration Testing",
+      "Deployment Support",
+      "Environment Support — QA / DEV / PPD / PROD",
+    ],
+  },
+  {
+    title: "Enterprise Integration Landscape",
+    icon: Cloud,
+    items: [
+      "SAP S/4HANA",
+      "SAP MDG",
+      "SAP EWM",
+      "ServiceNow",
+      "WCS",
+      "OneNetwork",
+      "Advanced Event Mesh — Exposure",
+    ],
+  },
 ];
+
 
 const enterpriseSystems = ["SAP S/4HANA", "SAP MDG", "SAP EWM", "WCS", "OneNetwork", "ServiceNow", "Advanced Event Mesh"];
 
@@ -73,14 +150,18 @@ const flowSteps = [
   { title: "Deliver", sub: "API · OData · SFTP", icon: Database },
 ];
 
+
 const experienceBullets = [
   "Independently developed two SAP CPI interfaces and contributed to approximately six additional interface developments alongside senior developers and functional consultants.",
   "Participated in functional discussions and requirement analysis; reviewed Interface Functional Specifications (IFS) and prepared or reviewed Interface Technical Specifications (ITS).",
   "Developed an SAP S/4HANA-to-OneNetwork interface using HTTPS, one-to-one Message Mapping, filtering conditions and error-handling configurations.",
   "Developed an interface using Groovy scripting to capture relevant identifiers as custom headers for monitoring and troubleshooting.",
-  "Supported integration testing, deployment, monitoring and documentation across development, testing and production environments.",
-  "Worked with integration scenarios involving SAP S/4HANA, SAP MDG, SAP EWM, WCS, OneNetwork, ServiceNow and Advanced Event Mesh, including SOAP and OData-based integrations.",
+  "Worked with adapters and integration protocols including HTTPS, HTTP/REST, SOAP, OData, SFTP and AS2.",
+  "Supported integration testing, deployment, monitoring, troubleshooting and documentation across development, testing and production environments.",
+  "Worked with integration scenarios involving SAP S/4HANA, SAP MDG, SAP EWM, WCS, OneNetwork, ServiceNow and Advanced Event Mesh.",
+  "Gained KT-based conceptual understanding of SAP Trading Partner Management (TPM), Message Implementation Guidelines (MIGs) and Mapping Guidelines (MAGs)."
 ];
+
 
 const aiCapabilities = [
   { title: "Requirement understanding", text: "Breaks business requirements into confirmed details, assumptions and open questions before design begins." },
@@ -136,7 +217,7 @@ function App() {
 
       <section className="section section-wrap about-section" id="about"><div className="section-heading"><span className="section-no">PROFILE</span><h2>Integration is more<br/><em>than connecting endpoints.</em></h2></div><div className="about-grid"><div className="about-intro"><p className="large-copy">It's about understanding how business systems communicate, how data should move, and what happens when something goes wrong.</p><p className="muted-copy">My work focuses on SAP Cloud Integration and enterprise application connectivity. I contribute to iFlow development, adapter configuration, message transformation, testing, documentation and integration support while continuing to strengthen my technical depth.</p><a className="text-link" href="#experience">Explore my experience <ArrowUpRight size={15}/></a></div><div className="profile-facts"><div><span>FOCUS</span><p>Current platform</p><b>SAP BTP Integration Suite</b></div><div><span>ROLE</span><p>Professional discipline</p><b>Enterprise application integration</b></div><div><span>EDUCATION</span><p>Qualification</p><b>B.E. Electronics & Communication</b></div><div><span>METHOD</span><p>Working approach</p><b>Understand · Build · Test · Improve</b></div></div></div></section>
 
-      <section className="section section-wrap capabilities-section" id="capabilities"><div className="section-heading split-heading"><div><span className="section-no">TECHNICAL TOOLKIT</span><h2>Capabilities &<br/><em>working knowledge.</em></h2></div><p className="muted-copy heading-note">A practical snapshot of the tools, concepts and activities I have worked with. The wording distinguishes hands-on experience from exposure and working knowledge.</p></div><div className="capability-grid">{capabilityGroups.map(group => { const Icon = group.icon; return <article className={`capability-card glass-tile ${activeCapability === group.title ? "tile-active" : ""}`} key={group.title} role="button" tabIndex={0} aria-pressed={activeCapability === group.title} onClick={() => setActiveCapability(activeCapability === group.title ? null : group.title)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActiveCapability(activeCapability === group.title ? null : group.title); } }}><div className="cap-top"><Icon size={21}/><span className="tile-hint">{activeCapability === group.title ? "SELECTED" : "EXPLORE"}</span></div><h3>{group.title}</h3><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></article>; })}</div><div className="systems-panel"><div><span className="detail-label">CONNECTED ENTERPRISE LANDSCAPE</span><p>Systems and platforms encountered across integration scenarios</p></div><div className="system-tags">{enterpriseSystems.map(system => <a key={system} href="#experience" title={`See experience involving ${system}`}>{system}</a>)}</div></div><div className="tools-strip"><span>ADDITIONAL EXPOSURE / LEARNING</span><b>Integration Advisor & TPM</b><b>SAP API Management</b><b>SAP Joule / AI capabilities</b></div></section>
+      <section className="section section-wrap capabilities-section" id="capabilities"><div className="section-heading split-heading"><div><span className="section-no">TECHNICAL TOOLKIT</span><h2>Capabilities &<br/><em>working knowledge.</em></h2></div><p className="muted-copy heading-note">A practical snapshot of the tools, concepts and activities I have worked with. The wording distinguishes hands-on experience from exposure and working knowledge.</p></div><div className="capability-grid">{capabilityGroups.map(group => { const Icon = group.icon; return <article className={`capability-card glass-tile ${activeCapability === group.title ? "tile-active" : ""}`} key={group.title} role="button" tabIndex={0} aria-pressed={activeCapability === group.title} onClick={() => setActiveCapability(activeCapability === group.title ? null : group.title)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActiveCapability(activeCapability === group.title ? null : group.title); } }}><div className="cap-top"><Icon size={21}/><span className="tile-hint">{activeCapability === group.title ? "SELECTED" : "EXPLORE"}</span></div><h3>{group.title}</h3><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></article>; })}</div><div className="systems-panel"><div><span className="detail-label">CONNECTED ENTERPRISE LANDSCAPE</span><p>Systems and platforms encountered across integration scenarios</p></div><div className="system-tags">{enterpriseSystems.map(system => <a key={system} href="#experience" title={`See experience involving ${system}`}>{system}</a>)}</div></div><div className="tools-strip"><span>CONCEPTUAL KNOWLEDGE / KT EXPOSURE</span><b>Trading Partner Management (TPM)</b><b>Message Implementation Guidelines (MIGs)</b><b>Mapping Guidelines (MAGs)</b><b>SAP Integration Advisor</b><b>SAP API Management</b><b>SAP Joule / AI capabilities</b></div></section>
 
       <section className="architecture section-wrap"><div className="architecture-head"><div><span className="section-no">INTEGRATION LIFECYCLE</span><h2>From source to <em>destination.</em></h2></div><p>A conceptual view of common integration stages and building blocks.</p></div><div className="flowline">{flowSteps.map((step, i) => { const Icon = step.icon; return <div className="flow-step glass-tile" key={step.title} tabIndex={0} role="group" aria-label={`${step.title}: ${step.sub}`}><div className="flow-icon"><Icon size={20}/></div><b>{step.title}</b><small>{step.sub}</small>{i < flowSteps.length - 1 && <ArrowRight className="flow-arrow" size={17}/>}</div>; })}</div><div className="architecture-foot"><span><i/> ILLUSTRATIVE INTEGRATION PATTERN</span><span>VALIDATE → TRANSFORM → ROUTE → MONITOR</span></div></section>
 
@@ -148,9 +229,9 @@ function App() {
 
       <section className="education section-wrap" id="education"><div className="education-label"><span className="section-no">EDUCATION & DEVELOPMENT</span><h2>Foundations.</h2></div><div className="education-detail"><span>2020 — 2024</span><h3>Bachelor of Engineering</h3><p>Electronics and Communication Engineering</p><b>Saveetha Engineering College</b><small>CGPA: 9.0 / 10</small></div><div className="education-extra"><span>PROFESSIONAL DEVELOPMENT</span><p>SAP BTP Integration Suite internal proficiency assessment — Level 3</p><p>SAP CPI / SAP BTP project onboarding and technical knowledge transfer</p><p>Two-day AI for Integration workshop: IFS / ITS documentation support, applicable IMS generation scenarios and ITS scoring</p><small>SAP Joule Studio Developer certification — in progress</small></div></section>
 
-      <section className="section section-wrap recruiter-section"><div className="section-heading"><span className="section-no">PROFESSIONAL PROFILES</span><h2>Find me <em>elsewhere.</em></h2><p className="muted-copy">Connect through my professional profiles and technical work.</p></div><div className="profile-link-grid"><a href="https://www.linkedin.com/in/surya-durgesh/" target="_blank" rel="noreferrer"><span>LinkedIn</span><small>Professional profile</small><ArrowUpRight size={17}/></a><a href="https://github.com/suryadurgesh" target="_blank" rel="noreferrer"><span>GitHub</span><small>Code & project repositories</small><ArrowUpRight size={17}/></a><a href="https://www.naukri.com/mnjuser/profile?id=&altresid" target="_blank" rel="noreferrer"><span>Naukri</span><small>Recruiter profile · verify public access before sharing</small><ArrowUpRight size={17}/></a><a href="/Surya-Durgesh-Resume.pdf" download><span>Resume PDF</span><small>Download current resume</small><FileDown size={17}/></a></div></section>
+      <section className="section section-wrap recruiter-section"><div className="section-heading"><span className="section-no">PROFESSIONAL PROFILES</span><h2>Find me <em>elsewhere.</em></h2><p className="muted-copy">Connect through my professional profiles and technical work.</p></div><div className="profile-link-grid"><a href="https://www.linkedin.com/in/surya-durgesh/" target="_blank" rel="noreferrer"><span>LinkedIn</span><small>Professional profile</small><ArrowUpRight size={17}/></a><a href="https://github.com/suryadurgesh" target="_blank" rel="noreferrer"><span>GitHub</span><a href="https://integrationjournal.hashnode.dev/" target="_blank" rel="noreferrer"><span>Hashnode</span><small>Integration Journal · Technical Writing</small><ArrowUpRight size={17}/></a><small>Code & project repositories</small><ArrowUpRight size={17}/></a><a href="https://www.naukri.com/mnjuser/profile?id=&altresid" target="_blank" rel="noreferrer"><span>Naukri</span><small>Recruiter profile · verify public access before sharing</small><ArrowUpRight size={17}/></a><a href="/Surya-Durgesh-Resume.pdf" download><span>Resume PDF</span><small>Download current resume</small><FileDown size={17}/></a></div></section>
 
-      <section className="contact-section" id="contact"><div className="section section-wrap contact-inner"><span className="section-no">CONTACT</span><h2>Have an integration<br/>challenge in <em>mind?</em></h2><p>I'm interested in connecting with integration teams, technical recruiters and people building reliable enterprise systems.</p><div className="contact-actions"><a className="button primary" href={`mailto:${email}`}><Mail size={16}/> Email me <ArrowUpRight size={15}/></a><button className="button secondary" onClick={copyEmail}>{copied ? <Check size={16}/> : <Copy size={16}/>} {copied ? "Email copied" : "Copy email"}</button><a className="button secondary" href="/Surya-Durgesh-Resume.pdf" download><FileDown size={16}/> Resume PDF</a></div><div className="social-row"><a href="https://www.linkedin.com/in/surya-durgesh/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={13}/></a><a href="https://github.com/suryadurgesh" target="_blank" rel="noreferrer">GitHub <ExternalLink size={13}/></a><a href="https://www.naukri.com/mnjuser/profile?id=&altresid" target="_blank" rel="noreferrer">Naukri <ExternalLink size={13}/></a><a href={`mailto:${email}`}>{email} <ArrowUpRight size={13}/></a></div></div></section>
+      <section className="contact-section" id="contact"><div className="section section-wrap contact-inner"><span className="section-no">CONTACT</span><h2>Have an integration<br/>challenge in <em>mind?</em></h2><p>I'm interested in connecting with integration teams, technical recruiters and people building reliable enterprise systems.</p><div className="contact-actions"><a className="button primary" href={`mailto:${email}`}><Mail size={16}/> Email me <ArrowUpRight size={15}/></a><button className="button secondary" onClick={copyEmail}>{copied ? <Check size={16}/> : <Copy size={16}/>} {copied ? "Email copied" : "Copy email"}</button><a className="button secondary" href="/Surya-Durgesh-Resume.pdf" download><FileDown size={16}/> Resume PDF</a></div><div className="social-row"><a href="https://www.linkedin.com/in/surya-durgesh/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={13}/></a><a href="https://github.com/suryadurgesh" target="_blank" rel="noreferrer">GitHub <a href="https://integrationjournal.hashnode.dev/" target="_blank" rel="noreferrer">Hashnode <a href="tel:+916302772060">+91 63027 72060 <ExternalLink size={13}/></a><ExternalLink size={13}/></a><ExternalLink size={13}/></a><a href="https://www.naukri.com/mnjuser/profile?id=&altresid" target="_blank" rel="noreferrer">Naukri <ExternalLink size={13}/></a><a href={`mailto:${email}`}>{email} <ArrowUpRight size={13}/></a></div></div></section>
     </main>
     <footer className="footer section-wrap"><a href="#home" className="footer-brand"><img className="brand-photo footer-photo" src="/surya-profile.webp" alt="Surya Durgesh"/><span>Surya Durgesh<small>SAP Integration Developer</small></span></a><span>© {new Date().getFullYear()} SURYA DURGESH</span><a href="#home">BACK TO TOP ↑</a></footer>
   </div>;
