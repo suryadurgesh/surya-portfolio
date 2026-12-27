@@ -165,3 +165,19 @@ body{font-size:16px;line-height:1.72}
 @media(prefers-reduced-motion:reduce){
   .project-card,.project-summary,.flow-step{transition:none}
 }
+
+/* Portfolio update — three professional experience metrics */
+.delivery-stats{grid-template-columns:repeat(3,minmax(0,1fr));}
+.delivery-stats div{min-width:0;align-items:flex-start;flex-direction:column;gap:7px;padding:16px;}
+.delivery-stats strong{font-size:30px;letter-spacing:-.04em;}
+.delivery-stats span{font-size:12px;line-height:1.5;}
+@media(max-width:760px){
+  .delivery-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .delivery-stats div{padding:12px 10px;}
+  .delivery-stats strong{font-size:24px;}
+  .delivery-stats span{font-size:10px;}
+}
+@media(max-width:420px){
+  .delivery-stats{grid-template-columns:1fr;}
+  .delivery-stats div{flex-direction:row;align-items:center;gap:12px;}
+}
