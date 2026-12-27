@@ -166,18 +166,17 @@ body{font-size:16px;line-height:1.72}
   .project-card,.project-summary,.flow-step{transition:none}
 }
 
-/* Portfolio update — three professional experience metrics */
-.delivery-stats{grid-template-columns:repeat(3,minmax(0,1fr));}
-.delivery-stats div{min-width:0;align-items:flex-start;flex-direction:column;gap:7px;padding:16px;}
-.delivery-stats strong{font-size:30px;letter-spacing:-.04em;}
-.delivery-stats span{font-size:12px;line-height:1.5;}
-@media(max-width:760px){
-  .delivery-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-  .delivery-stats div{padding:12px 10px;}
-  .delivery-stats strong{font-size:24px;}
-  .delivery-stats span{font-size:10px;}
-}
-@media(max-width:420px){
-  .delivery-stats{grid-template-columns:1fr;}
-  .delivery-stats div{flex-direction:row;align-items:center;gap:12px;}
-}
+/* Career update: certifications, current scope and responsive metric cards */
+.certifications-section{padding-top:88px;padding-bottom:88px}
+.certification-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.certification-card{display:flex;flex-direction:column;min-height:245px;padding:25px;border:1px solid var(--glass-border);border-radius:13px;background:var(--glass);box-shadow:var(--glass-shadow);color:var(--text);text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.certification-card:hover,.certification-card:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 16px 36px rgba(25,75,110,.12);outline:none}
+.certification-kicker{font:10px var(--mono);letter-spacing:.12em;color:var(--accent)}
+.certification-card h3{margin:18px 0 9px;font-size:21px;line-height:1.35}
+.certification-card p{margin:0 0 22px;color:var(--muted);font-size:13px;line-height:1.75}
+.certification-card>div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:15px;border-top:1px solid var(--line);font-size:11px;color:var(--soft)}
+.certification-card>div b{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:600}
+.delivery-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.certification-grid{grid-template-columns:1fr 1fr}.delivery-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.certifications-section{padding-top:68px;padding-bottom:68px}.certification-grid{grid-template-columns:1fr}.certification-card{min-height:0;padding:21px}.certification-card h3{font-size:19px}.delivery-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.delivery-stats{grid-template-columns:1fr}.certification-card>div{align-items:flex-start;flex-direction:column}}
